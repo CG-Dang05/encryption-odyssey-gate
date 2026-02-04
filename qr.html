@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Key - Encryption Odyssey</title>
+    <style>
+        /* ============================================
+           GLOBAL STYLES & RESET
+           ============================================ */
+        
+        /* Reset default browser styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ============================================
+           BODY STYLING
+           ============================================ */
+        
+        /* Black background with monospace font for clean, minimal look */
+        body {
+            font-family: 'Courier New', 'Consolas', monospace;
+            background-color: #000000; /* Pure black background */
+            color: #00ff41; /* Neon green text for hacker aesthetic */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           MAIN CONTAINER
+           ============================================ */
+        
+        /* Centered container for all content */
+        .container {
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        /* ============================================
+           HEADING SECTION
+           ============================================ */
+        
+        /* Main heading styling */
+        h1 {
+            color: #00ffff; /* Cyan color for heading */
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        /* ============================================
+           INSTRUCTION TEXT
+           ============================================ */
+        
+        /* Instruction text below heading */
+        .instruction {
+            color: #00ff41; /* Neon green */
+            margin-bottom: 30px;
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        /* ============================================
+           QR CODE IMAGE
+           ============================================ */
+        
+        /* QR code image container */
+        .qr-container {
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #0a0a0a; /* Slightly lighter black for contrast */
+            border: 2px solid #00ff41; /* Neon green border */
+            border-radius: 8px;
+            display: inline-block;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+        }
+
+        /* QR code image styling */
+        .qr-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        
+        /* Adjust styles for smaller screens */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.4em;
+            }
+
+            .instruction {
+                font-size: 0.9em;
+            }
+
+            .qr-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         MAIN CONTENT CONTAINER
+         ============================================ -->
+    
+    <div class="container">
+        <!-- Heading: Indicates successful access key detection -->
+        <h1>ACCESS KEY DETECTED</h1>
+        
+        <!-- Instruction: Tells user what to do with the QR code -->
+        <p class="instruction">
+            Scan the QR code below to proceed with the challenge.
+        </p>
+        
+        <!-- QR Code Container: Displays the locally hosted QR code image -->
+        <div class="qr-container">
+            <!-- 
+                QR Code Image: 
+                - Assumes qr.png is in the root directory
+                - Image will be displayed at a reasonable size
+                - Responsive design ensures it scales on mobile devices
+            -->
+            <img 
+                src="qr.png" 
+                alt="QR Code for Encryption Odyssey Challenge" 
+                class="qr-image"
+            >
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encryption Odyssey - Challenge Gate</title>
+    <style>
+        /* ============================================
+           GLOBAL STYLES & RESET
+           ============================================ */
+        
+        /* Reset default browser styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Set monospaced font for hacker aesthetic */
+        body {
+            font-family: 'Courier New', 'Consolas', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 100%); /* Dark background with subtle gradient */
+            color: #00ff88; /* Bright neon green */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 20, 147, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ============================================
+           MAIN CONTAINER
+           ============================================ */
+        
+        .container {
+            background-color: rgba(17, 17, 17, 0.95);
+            border: 2px solid #00ff88; /* Bright neon green */
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 
+                0 0 30px rgba(0, 255, 136, 0.4),
+                0 0 60px rgba(138, 43, 226, 0.2);
+            position: relative;
+            z-index: 1;
+            animation: containerGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes containerGlow {
+            0%, 100% {
+                box-shadow: 
+                    0 0 30px rgba(0, 255, 136, 0.4),
+                    0 0 60px rgba(138, 43, 226, 0.2);
+            }
+            50% {
+                box-shadow: 
+                    0 0 40px rgba(0, 255, 136, 0.6),
+                    0 0 80px rgba(138, 43, 226, 0.3);
+            }
+        }
+
+        /* ============================================
+           HEADER SECTION
+           ============================================ */
+        
+        h1 {
+            text-align: center;
+            color: #ff00ff; /* Bright magenta */
+            margin-bottom: 10px;
+            text-shadow: 
+                0 0 10px rgba(255, 0, 255, 0.8),
+                0 0 20px rgba(255, 0, 255, 0.5);
+            font-size: 2.2em;
+            animation: titlePulse 2s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #00ffff; /* Cyan */
+            margin-bottom: 30px;
+            font-size: 0.9em;
+            opacity: 0.9;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+        }
+
+        /* ============================================
+           SCORE DISPLAY
+           ============================================ */
+        
+        .score-container {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.2) 0%, rgba(0, 255, 136, 0.2) 100%);
+            border: 2px solid #8a2be2; /* Purple */
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .score-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+        }
+
+        .score-label {
+            color: #00ffff;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .score-value {
+            font-size: 2.5em;
+            color: #ff00ff; /* Magenta */
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        .score-value.score-update {
+            animation: scoreBounce 0.5s ease;
+        }
+
+        @keyframes scoreBounce {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* Progress indicator */
+        .progress-indicator {
+            text-align: center;
+            margin-top: 10px;
+            color: #00ffff;
+            font-size: 0.85em;
+            opacity: 0.8;
+        }
+
+        /* ============================================
+           MINI-CHALLENGE SECTION
+           ============================================ */
+        
+        .challenge-section {
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .challenge-title {
+            color: #ff00ff; /* Magenta */
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        .challenge-question {
+            color: #00ffff; /* Cyan */
+            margin-bottom: 20px;
+            padding: 18px;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, rgba(138, 43, 226, 0.1) 100%);
+            border-left: 4px solid #00ffff;
+            border-radius: 4px;
+            font-size: 1.05em;
+            line-height: 1.6;
+            animation: questionSlide 0.5s ease;
+        }
+
+        @keyframes questionSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Option buttons for the mini-challenge */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background-color: rgba(10, 10, 10, 0.8);
+            color: #00ff88; /* Bright green */
+            border: 2px solid #00ff88;
+            padding: 14px 20px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(0, 255, 136, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .option-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .option-btn:hover {
+            background-color: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            border-color: #00ffff;
+            transform: translateX(5px);
+            box-shadow: 
+                0 0 15px rgba(0, 255, 136, 0.6),
+                0 0 30px rgba(0, 255, 255, 0.3);
+        }
+
+        .option-btn:active {
+            transform: translateX(5px) scale(0.98);
+        }
+
+        .option-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .option-btn.correct {
+            background-color: #00ff88;
+            color: #0a0a0a;
+            border-color: #00ff88;
+            animation: correctPulse 0.5s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+        }
+
+        @keyframes correctPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .option-btn.incorrect {
+            background-color: #ff1744;
+            color: #ffffff;
+            border-color: #ff1744;
+            animation: shake 0.5s ease;
+            box-shadow: 0 0 20px rgba(255, 23, 68, 0.8);
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-10px);
+            }
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        /* Retry button for wrong answers */
+        .retry-btn {
+            display: none;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: rgba(138, 43, 226, 0.3);
+            color: #ff00ff;
+            border: 2px solid #ff00ff;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .retry-btn:hover {
+            background-color: rgba(255, 0, 255, 0.3);
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+        }
+
+        .retry-btn.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-message.show {
+            display: block;
+        }
+
+        .feedback-message.correct-feedback {
+            background-color: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            border: 1px solid #00ff88;
+        }
+
+        .feedback-message.incorrect-feedback {
+            background-color: rgba(255, 23, 68, 0.2);
+            color: #ff1744;
+            border: 1px solid #ff1744;
+        }
+
+        /* ============================================
+           SUCCESS MESSAGE (shown when score = 5)
+           ============================================ */
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.2) 0%, rgba(138, 43, 226, 0.2) 100%);
+            border: 2px solid #00ffff;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            color: #00ffff;
+            animation: pulse 2s infinite;
+            font-size: 1.1em;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: successReveal 0.5s ease, pulse 2s infinite 0.5s;
+        }
+
+        /* (Hint removed intentionally) */
+
+        @keyframes successReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+            }
+        }
+
+        /* ============================================
+           BEGIN CHALLENGE SECTION (hidden until score = 5)
+           ============================================ */
+        
+        .begin-challenge-section {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.2) 0%, rgba(255, 0, 255, 0.2) 100%);
+            border: 2px solid #ff00ff;
+            border-radius: 8px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .begin-challenge-section.show {
+            display: block;
+        }
+
+        .begin-challenge-title {
+            color: #ff00ff;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.3em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        .password-input-container {
+            margin-bottom: 15px;
+        }
+
+        .password-label {
+            display: block;
+            color: #00ffff;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .password-input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 14px 50px 14px 14px;
+            background-color: rgba(10, 10, 10, 0.8);
+            color: #00ff88;
+            border: 2px solid #00ff88;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #00ffff;
+            cursor: pointer;
+            font-size: 1.2em;
+            padding: 5px 10px;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+        }
+
+        .password-toggle:hover {
+            color: #ff00ff;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .password-toggle:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: #ff00ff;
+            box-shadow: 
+                0 0 15px rgba(255, 0, 255, 0.5),
+                0 0 30px rgba(255, 0, 255, 0.2);
+            transform: scale(1.01);
+        }
+
+        .begin-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: rgba(10, 10, 10, 0.8);
+            color: #ff00ff;
+            border: 2px solid #ff00ff;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .begin-btn:hover {
+            background-color: rgba(255, 0, 255, 0.2);
+            color: #ff00ff;
+            box-shadow: 
+                0 0 20px rgba(255, 0, 255, 0.6),
+                0 0 40px rgba(255, 0, 255, 0.3);
+            transform: scale(1.02);
+        }
+
+        .begin-btn:active {
+            transform: scale(0.98);
+        }
+
+        .error-message {
+            color: #ff1744;
+            margin-top: 12px;
+            font-size: 0.9em;
+            display: none;
+            text-align: center;
+            padding: 10px;
+            background-color: rgba(255, 23, 68, 0.1);
+            border: 1px solid #ff1744;
+            border-radius: 4px;
+            animation: shake 0.5s ease;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 1.6em;
+            }
+
+            .score-value {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         MAIN GAME CONTAINER
+         ============================================ -->
+    
+    <div class="container">
+        <!-- Header -->
+        <h1>ENCRYPTION ODYSSEY</h1>
+        <p class="subtitle">Challenge Gate v1.0</p>
+
+        <!-- Score Display -->
+        <div class="score-container">
+            <div class="score-label">SCORE</div>
+            <div class="score-value" id="score">0</div>
+            <div class="progress-indicator" id="progressIndicator">Progress: 0/5</div>
+        </div>
+
+        <!-- Mini-Challenge Section -->
+        <div class="challenge-section" id="challengeSection">
+            <div class="challenge-title">MINI-CHALLENGE</div>
+            <div class="challenge-question" id="challengeQuestion">
+                Loading challenge...
+            </div>
+            <div class="options" id="optionsContainer">
+                <!-- Options will be dynamically generated by JavaScript -->
+            </div>
+            <div class="feedback-message" id="feedbackMessage"></div>
+            <button class="retry-btn" id="retryBtn">Try Again</button>
+        </div>
+
+        <!-- Success Message (shown when score reaches 5) -->
+        <div class="success-message" id="successMessage">
+            ✓ Well done. You may now begin the challenge.
+        </div>
+
+        <!-- Begin Challenge Section (hidden until score = 5) -->
+        <div class="begin-challenge-section" id="beginChallengeSection">
+            <div class="begin-challenge-title">BEGIN CHALLENGE</div>
+            <div class="password-input-container">
+                <label class="password-label" for="passwordInput">Enter Password:</label>
+                <div class="password-input-wrapper">
+                    <input 
+                        type="password" 
+                        id="passwordInput" 
+                        class="password-input" 
+                        placeholder="••••••••"
+                        autocomplete="off"
+                    >
+                    <button type="button" class="password-toggle" id="passwordToggle" aria-label="Toggle password visibility">👁</button>
+                </div>
+            </div>
+            <button class="begin-btn" id="beginBtn">BEGIN CHALLENGE</button>
+            <div class="error-message" id="errorMessage">
+                Incorrect password. Try again.
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         GAME LOGIC (Vanilla JavaScript)
+         ============================================ -->
+    
+    <script>
+        // ============================================
+        // GAME STATE VARIABLES
+        // ============================================
+        
+        let currentScore = 0; // Track the current score
+        let currentQuestionIndex = 0; // Track which question we're on
+
+        // Array of CTF-style mini-challenge question sets (easy level)
+        // Each set is an array of questions; one set is chosen at random per visit
+        const questionSets = [
+            [
+                {
+                    question: "Challenge 1: What does 'CTF' stand for in cybersecurity?",
+                    options: ["Capture The Flag", "Code The Function", "Cryptographic Text Format", "Computer Task Force"],
+                    correctIndex: 0 // "Capture The Flag" is correct
+                },
+                {
+                    question: "Challenge 2: What encoding method converts text to base64?",
+                    options: ["Base64", "Hex", "Binary", "ASCII"],
+                    correctIndex: 0 // "Base64" is correct
+                },
+                {
+                    question: "Challenge 3: In cryptography, what does 'AES' stand for?",
+                    options: ["Advanced Encryption Standard", "Algorithm Encryption System", "Automatic Encryption Service", "Applied Encryption Scheme"],
+                    correctIndex: 0 // "Advanced Encryption Standard" is correct
+                },
+                {
+                    question: "Challenge 4: What is the result of XOR: 1 ⊕ 0?",
+                    options: ["0", "1", "2", "Error"],
+                    correctIndex: 1 // "1" is correct (XOR: 1 XOR 0 = 1)
+                },
+                {
+                    question: "Challenge 5: Which HTTP method is typically used to retrieve data?",
+                    options: ["POST", "GET", "PUT", "DELETE"],
+                    correctIndex: 1 // "GET" is correct
+                }
+            ],
+            [
+                {
+                    question: "Challenge 1: Which protocol is used to securely browse websites?",
+                    options: ["HTTP", "HTTPS", "FTP", "SSH"],
+                    correctIndex: 1 // "HTTPS" is correct
+                },
+                {
+                    question: "Challenge 2: What does 'RSA' stand for?",
+                    options: ["Rivest–Shamir–Adleman", "Random Secure Algorithm", "Rapid Security Access", "Remote Shell Access"],
+                    correctIndex: 0 // "Rivest–Shamir–Adleman" is correct
+                },
+                {
+                    question: "Challenge 3: A Caesar cipher that shifts letters by 3 is an example of:",
+                    options: ["Substitution cipher", "Transposition cipher", "Hashing", "Steganography"],
+                    correctIndex: 0 // Substitution cipher
+                },
+                {
+                    question: "Challenge 4: 'flag{...}' is typically found where in a CTF?",
+                    options: ["Inside the scoreboard", "Inside challenge solutions", "In the browser history", "In the OS installer"],
+                    correctIndex: 1 // Inside challenge solutions
+                },
+                {
+                    question: "Challenge 5: Which tool is commonly used for network packet capture?",
+                    options: ["Wireshark", "Photoshop", "Excel", "Blender"],
+                    correctIndex: 0 // Wireshark
+                }
+            ],
+            [
+                {
+                    question: "Challenge 1: Which of these is NOT a hash function?",
+                    options: ["MD5", "SHA-256", "AES", "SHA-1"],
+                    correctIndex: 2 // AES is a cipher, not a hash
+                },
+                {
+                    question: "Challenge 2: Port 80 is usually used by which protocol?",
+                    options: ["HTTP", "SSH", "FTP", "DNS"],
+                    correctIndex: 0 // HTTP
+                },
+                {
+                    question: "Challenge 3: Which encoding is commonly used to represent binary data as text?",
+                    options: ["Base64", "JPEG", "ZIP", "HTML"],
+                    correctIndex: 0 // Base64
+                },
+                {
+                    question: "Challenge 4: In a URL, 'https://' indicates:",
+                    options: ["Encrypted connection", "Plain text connection", "Local file", "FTP connection"],
+                    correctIndex: 0 // Encrypted connection
+                },
+                {
+                    question: "Challenge 5: In CTF slang, 'pwn' usually means:",
+                    options: ["To exploit a program", "To lose a game", "To encrypt a file", "To change a password"],
+                    correctIndex: 0 // To exploit a program
+                }
+            ],
+            [
+                {
+                    question: "Challenge 1: What does the 'S' in 'HTTPS' stand for?",
+                    options: ["Secure", "Static", "Simple", "Server"],
+                    correctIndex: 0 // Secure
+                },
+                {
+                    question: "Challenge 2: Which of these is a common Linux command to list files?",
+                    options: ["ls", "copy", "dir", "run"],
+                    correctIndex: 0 // ls
+                },
+                {
+                    question: "Challenge 3: In cryptography, a 'key' is used to:",
+                    options: ["Unlock encrypted data", "Format text", "Compress files", "Rename files"],
+                    correctIndex: 0 // Unlock encrypted data
+                },
+                {
+                    question: "Challenge 4: Which of these is a common port for HTTPS?",
+                    options: ["80", "21", "443", "25"],
+                    correctIndex: 2 // 443
+                },
+                {
+                    question: "Challenge 5: Which tool is often used for web app security testing?",
+                    options: ["Burp Suite", "Paint", "Notepad", "Calculator"],
+                    correctIndex: 0 // Burp Suite
+                }
+            ],
+            [
+                {
+                    question: "Challenge 1: A very simple substitution cipher that shifts letters is called:",
+                    options: ["Caesar cipher", "Vernam cipher", "RSA", "DNS"],
+                    correctIndex: 0 // Caesar cipher
+                },
+                {
+                    question: "Challenge 2: Which of these is a common way flags are formatted in CTFs?",
+                    options: ["flag{...}", "FLAG(...)", "FLAG-...", "CTF[...]"],
+                    correctIndex: 0 // flag{...}
+                },
+                {
+                    question: "Challenge 3: Which tool is often used for port scanning?",
+                    options: ["Nmap", "PowerPoint", "Illustrator", "Slack"],
+                    correctIndex: 0 // Nmap
+                },
+                {
+                    question: "Challenge 4: Which of these best describes 'steganography'?",
+                    options: ["Hiding data inside other data", "Encrypting text with a key", "Sorting numbers", "Compressing files"],
+                    correctIndex: 0 // Hiding data inside other data
+                },
+                {
+                    question: "Challenge 5: In a basic login CTF, what field is often tested for SQL injection?",
+                    options: ["Username or password", "Background color", "Font size", "Window title"],
+                    correctIndex: 0 // Username or password
+                }
+            ]
+        ];
+
+        // --------------------------------------------
+        // Question randomization (different per load)
+        // --------------------------------------------
+        // We want:
+        // - A random set of 5 easy CTF questions
+        // - A random order of those questions
+        // - A random order of answer options for each question
+        // - The correct answer must still be tracked correctly
+
+        // Fisher–Yates shuffle (in-place)
+        function shuffleInPlace(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function buildShuffledQuestions(questionSet) {
+            // Clone so we don't mutate the original sets
+            const cloned = questionSet.map((q) => ({
+                question: q.question,
+                options: q.options.slice(),
+                correctIndex: q.correctIndex
+            }));
+
+            // Shuffle question order
+            shuffleInPlace(cloned);
+
+            // Shuffle option order for each question, and recompute correctIndex
+            cloned.forEach((q) => {
+                const optionObjs = q.options.map((text, idx) => ({
+                    text,
+                    isCorrect: idx === q.correctIndex
+                }));
+
+                shuffleInPlace(optionObjs);
+
+                q.options = optionObjs.map((o) => o.text);
+                q.correctIndex = optionObjs.findIndex((o) => o.isCorrect);
+            });
+
+            return cloned;
+        }
+
+        // Pick one random question set for this page load, then shuffle it
+        const baseSet = questionSets[Math.floor(Math.random() * questionSets.length)];
+        const questions = buildShuffledQuestions(baseSet);
+
+        // ============================================
+        // DOM ELEMENT REFERENCES
+        // ============================================
+        
+        const scoreElement = document.getElementById('score');
+        const challengeQuestion = document.getElementById('challengeQuestion');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const successMessage = document.getElementById('successMessage');
+        const beginChallengeSection = document.getElementById('beginChallengeSection');
+        const passwordInput = document.getElementById('passwordInput');
+        const beginBtn = document.getElementById('beginBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const feedbackMessage = document.getElementById('feedbackMessage');
+        const retryBtn = document.getElementById('retryBtn');
+        const progressIndicator = document.getElementById('progressIndicator');
+        const passwordToggle = document.getElementById('passwordToggle');
+
+        // ============================================
+        // FUNCTION: Update Score Display
+        // ============================================
+        
+        function updateScore() {
+            scoreElement.textContent = currentScore;
+            scoreElement.classList.add('score-update');
+            
+            // Update progress indicator using total number of questions
+            progressIndicator.textContent = `Progress: ${currentScore}/${questions.length}`;
+            
+            setTimeout(() => {
+                scoreElement.classList.remove('score-update');
+            }, 500);
+            
+            // When score reaches total questions, show success message and begin challenge section
+            if (currentScore === questions.length) {
+                setTimeout(() => {
+                    successMessage.classList.add('show');
+                    beginChallengeSection.classList.add('show');
+                    // Hide the mini-challenge section
+                    document.getElementById('challengeSection').style.display = 'none';
+                }, 800);
+            }
+        }
+
+        // ============================================
+        // FUNCTION: Display Current Question
+        // ============================================
+        
+        function displayQuestion() {
+            // Reset feedback and retry UI for a fresh attempt
+            retryBtn.classList.remove('show');
+            feedbackMessage.classList.remove('show');
+
+            // Check if we've completed all questions
+            if (currentQuestionIndex >= questions.length) {
+                challengeQuestion.textContent = "All questions completed!";
+                optionsContainer.innerHTML = '';
+                return;
+            }
+
+            const currentQuestion = questions[currentQuestionIndex];
+            
+            // Typewriter effect for question
+            // We force the visible numbering to always be Challenge 1..5 in ascending order,
+            // no matter which question set is selected or how questions are shuffled.
+            const questionBody = currentQuestion.question.replace(/^Challenge\s*\d+\s*:\s*/i, '');
+            const visibleQuestion = `Challenge ${currentQuestionIndex + 1}: ${questionBody}`;
+            typeWriter(challengeQuestion, visibleQuestion, 30);
+            
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+            
+            // Create option buttons for this question with delay
+            setTimeout(() => {
+                currentQuestion.options.forEach((option, index) => {
+                    setTimeout(() => {
+                        const button = document.createElement('button');
+                        button.className = 'option-btn';
+                        button.textContent = option;
+                        
+                        // Add click event listener
+                        button.addEventListener('click', () => handleOptionClick(index));
+                        
+                        optionsContainer.appendChild(button);
+                    }, index * 100);
+                });
+            }, currentQuestion.question.length * 30);
+        }
+
+        // ============================================
+        // FUNCTION: Typewriter Effect
+        // ============================================
+        
+        function typeWriter(element, text, speed) {
+            element.textContent = '';
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(timer);
+                }
+            }, speed);
+        }
+
+        // ============================================
+        // FUNCTION: Handle Option Click
+        // ============================================
+        
+        function handleOptionClick(selectedIndex) {
+            const currentQuestion = questions[currentQuestionIndex];
+            const buttons = optionsContainer.querySelectorAll('.option-btn');
+            
+            // Disable all buttons to prevent multiple clicks
+            buttons.forEach(btn => btn.disabled = true);
+            
+            // Check if the selected answer is correct
+            if (selectedIndex === currentQuestion.correctIndex) {
+                // Correct answer
+                buttons[selectedIndex].classList.add('correct');
+                currentScore++; // Increase score
+                updateScore();
+                
+                // Show positive feedback
+                feedbackMessage.textContent = "✓ Correct! Well done!";
+                feedbackMessage.className = "feedback-message correct-feedback show";
+                
+                // Move to next question after a delay
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    if (currentQuestionIndex < questions.length) {
+                        displayQuestion();
+                    }
+                }, 1500);
+            } else {
+                // Incorrect answer: mark only the chosen option,
+                // do NOT reveal the correct one so \"Try Again\" has meaning.
+                buttons[selectedIndex].classList.add('incorrect');
+                
+                // Show negative feedback and the retry button,
+                // stay on the same question until the user retries.
+                feedbackMessage.textContent = "✗ Incorrect. Try again.";
+                feedbackMessage.className = "feedback-message incorrect-feedback show";
+                retryBtn.classList.add('show');
+            }
+        }
+
+        // ============================================
+        // FUNCTION: Retry Current Question
+        // ============================================
+        
+        function retryQuestion() {
+            // Hide retry UI and feedback
+            retryBtn.classList.remove('show');
+            feedbackMessage.classList.remove('show');
+            
+            // Re-enable buttons and reset styles so the user can answer
+            const buttons = optionsContainer.querySelectorAll('.option-btn');
+            buttons.forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('correct', 'incorrect');
+            });
+        }
+
+        // ============================================
+        // FUNCTION: Validate Password
+        // ============================================
+        
+        function validatePassword() {
+            const enteredPassword = passwordInput.value.trim();
+            
+            // Password validation - check entered password against correct password
+            const correctPassword = "neverG0nnaL3tyouG0";
+            
+            // Google Form URL for redirect after successful password entry
+            const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfOYabvfmg3Lv1Wfgp69bb5lAzgCD3xONX2HJ5uZid-OHpQ1Q/viewform";
+            
+            if (enteredPassword === correctPassword) {
+                // Password is correct
+                errorMessage.classList.remove('show');
+                
+                // Show success feedback
+                beginBtn.textContent = "ACCESS GRANTED ✓";
+                beginBtn.style.backgroundColor = "#00ff88";
+                beginBtn.style.color = "#0a0a0a";
+                beginBtn.style.borderColor = "#00ff88";
+                
+                // Redirect to Google Form after a short delay
+                setTimeout(() => {
+                    window.location.href = googleFormUrl;
+                }, 800);
+            } else {
+                // Password is incorrect
+                errorMessage.classList.add('show');
+                passwordInput.value = '';
+                passwordInput.focus();
+                
+                // Shake animation on input
+                passwordInput.style.animation = 'shake 0.5s ease';
+                setTimeout(() => {
+                    passwordInput.style.animation = '';
+                }, 500);
+            }
+        }
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+        
+        // Handle Begin Challenge button click
+        beginBtn.addEventListener('click', validatePassword);
+        
+        // Handle Enter key press in password input
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                validatePassword();
+            }
+        });
+
+        // Handle retry button click
+        retryBtn.addEventListener('click', retryQuestion);
+
+        // Handle password toggle button click
+        passwordToggle.addEventListener('click', () => {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordToggle.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                passwordToggle.textContent = '👁';
+            }
+        });
+
+        // ============================================
+        // INITIALIZE GAME
+        // ============================================
+        
+        // Display the first question when page loads
+        setTimeout(() => {
+            displayQuestion();
+            // Initialize progress indicator
+            progressIndicator.textContent = `Progress: ${currentScore}/${questions.length}`;
+        }, 500);
+    </script>
+
+    <!-- ============================================
+         HIDDEN COMMENT SECTION
+         ============================================
+         
+         For those who inspect the source code...
+         
+         You've found something interesting. If you're curious enough
+         to dig deeper, you might discover more hidden paths.
+         
+         Hidden Access Point:
+         https://cg-dang05.github.io/encryption-odyssey-gate/qr.html
+         
+         Hint: Sometimes the answer lies in what isn't immediately visible.
+         ============================================ -->
+    
+    <!-- Hidden clickable link (visible when inspecting source) -->
+    <a href="https://cg-dang05.github.io/encryption-odyssey-gate/qr.html" id="hiddenQRLink" style="display: none; position: absolute; top: -9999px; left: -9999px; color: #00ffff; text-decoration: none;">
+        https://cg-dang05.github.io/encryption-odyssey-gate/qr.html
+    </a>
+</body>
+</html>
